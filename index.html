@@ -42,8 +42,10 @@
       min-height: 72px; display: flex; align-items: center;
       justify-content: space-between; gap: 24px;
     }
-    .brand { color: white; text-decoration: none; font-weight: 800; letter-spacing: .04em; }
-    .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; color: white; text-decoration: none; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
+    .brand img { display: block; border-radius: 10px; }
+    .nav-links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .nav-links a { transition: color .2s ease; }
     .nav-links a { color: #dbe7f5; text-decoration: none; font-size: .93rem; }
     .nav-links a:hover { color: var(--blue); }
     .hero {
@@ -87,16 +89,45 @@
     .btn:hover { transform: translateY(-2px); }
     .btn-primary { background: var(--blue); color: #10213a; }
     .btn-outline { border: 1px solid rgba(255,255,255,.55); color: white; }
+    .btn-disabled {
+      background: #536477;
+      color: #e5edf5;
+      border: 1px solid rgba(255,255,255,.12);
+      cursor: not-allowed;
+      opacity: .82;
+      transform: none !important;
+    }
+    .join-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 13px 0 0;
+      color: #cbd8e7;
+      font-size: .88rem;
+    }
+    .join-status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      border-radius: 50%;
+      background: #f2c879;
+    }
     section { padding: 76px 0; scroll-margin-top: 80px; }
     .section-heading { text-align: center; margin: 0 auto 38px; max-width: 720px; }
     .section-heading h2 { color: var(--navy); font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 0 0 8px; }
     .section-heading p { color: var(--muted); margin: 0; }
-    .about-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; align-items: stretch; }
+    .about-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; align-items: stretch; }
     .panel, .card, .rule {
       background: white; border: 1px solid var(--line); border-radius: var(--radius);
       box-shadow: var(--shadow);
     }
-    .panel { padding: 30px; }
+    .panel { padding: clamp(24px, 3vw, 34px); }
+    .panel p { color: var(--muted); }
+    .region-note { margin-top: 28px; padding: 20px 22px; border-radius: 15px; background: linear-gradient(135deg, #edf5fd, #f5f8fc); border: 1px solid #dceaf8; }
+    .region-note h3 { margin: 4px 0 6px; }
+    .region-note p { margin: 0; }
+    .region-kicker { color: #3977aa; font-size: .7rem; font-weight: 800; letter-spacing: .14em; }
     .panel h3 { margin-top: 0; color: var(--navy); }
     .callsigns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .callsign {
@@ -106,12 +137,19 @@
     .callsign strong { display: block; color: var(--navy); font-size: 1.45rem; }
     .callsign span { color: var(--muted); font-size: .82rem; }
     .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .card { padding: 25px; }
+    .card { padding: 27px; transition: transform .2s ease, box-shadow .2s ease; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 18px 38px rgba(16, 29, 50, .13); }
     .card .symbol { font-size: 1.7rem; }
     .card h3 { margin: 8px 0 5px; color: var(--navy); }
     .card p { color: var(--muted); margin: 0; }
     .rules { display: grid; gap: 12px; max-width: 850px; margin: auto; }
-    .rule { padding: 0 20px; box-shadow: none; }
+    .rule { padding: 0 22px; box-shadow: none; transition: border-color .2s ease, background .2s ease; }
+    .rule[open] { border-color: #c8dced; background: #fbfdff; }
+    .rule summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .rule summary::-webkit-details-marker { display: none; }
+    .rule summary::after { content: "+"; color: #4b86b8; font-size: 1.35rem; font-weight: 500; line-height: 1; }
+    .rule[open] summary::after { content: "−"; }
+    .rule p { max-width: 760px; line-height: 1.75; }
     .rule summary { cursor: pointer; padding: 17px 0; color: var(--navy); font-weight: 750; }
     .rule p { color: var(--muted); margin: 0 0 18px; }
     .join-wrap {
@@ -119,7 +157,11 @@
       padding: clamp(26px, 5vw, 48px); display: grid;
       grid-template-columns: 1fr 1fr; gap: 38px;
     }
-    .join-wrap h2 { margin-top: 0; font-size: 2rem; }
+    .join-wrap h2 { margin-top: 0; margin-bottom: 22px; font-size: clamp(1.8rem, 3vw, 2.25rem); }
+    .join-wrap h3 { color: #fff; margin: 22px 0 10px; }
+    .join-wrap li { padding: 3px 0; }
+    .join-wrap p { line-height: 1.75; }
+    .join-wrap > div + div { padding-left: 30px; border-left: 1px solid rgba(255,255,255,.16); }
     .join-wrap p, .join-wrap li { color: #d4e0ee; }
     .join-wrap ul, .join-wrap ol { padding-left: 21px; }
     .join-wrap .btn-outline { border-color: #8aa6c4; }
@@ -127,13 +169,16 @@
     .contact a { color: #1768a8; font-weight: 700; }
     footer { background: #0b1525; color: #b8c6d8; text-align: center; padding: 25px 0; font-size: .9rem; }
     footer p { margin: 4px 0; }
+    :focus-visible { outline: 3px solid #6db9ff; outline-offset: 4px; border-radius: 4px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
     @media (max-width: 760px) {
-      .nav { padding: 13px 0; align-items: flex-start; flex-direction: column; gap: 8px; }
-      .nav-links { gap: 13px; }
+      .nav { padding: 13px 0; align-items: flex-start; flex-direction: column; gap: 12px; }
+      .nav-links { gap: 10px 18px; }
       .hero { padding: 82px 0 78px; }
       .about-grid, .join-wrap { grid-template-columns: 1fr; }
       .cards { grid-template-columns: 1fr; }
       .callsigns { grid-template-columns: 1fr; }
+      .join-wrap > div + div { padding-left: 0; padding-top: 26px; border-left: 0; border-top: 1px solid rgba(255,255,255,.16); }
       section { padding: 58px 0; }
     }
   </style>
@@ -184,9 +229,12 @@
             <h3>Welcome to Potatoes VA</h3>
             <p>Potatoes VA is a virtual airline created by flight simulation enthusiasts who simply enjoy flying.</p>
             <p>Our goal is simple: to provide a friendly, relaxed and enjoyable environment where pilots can fly together, discover new places, and experience online aviation on IVAO.</p>
-            <p>Whether you are an experienced online pilot or just getting started, you are welcome at Potatoes VA.</p>
-            <h3>Our Operating Region</h3>
-            <p>Potatoes VA primarily operates around Hong Kong, Taiwan, and South Korea. Our pilots frequently explore destinations across East Asia and enjoy flying together in the region.</p>
+            <p>Whether you enjoy flying solo or joining group flights, you are welcome at Potatoes VA.</p>
+            <div class="region-note">
+              <span class="region-kicker">WHERE WE FLY</span>
+              <h3>Our Operating Region</h3>
+              <p>Potatoes VA primarily operates around Hong Kong, Taiwan, and South Korea. Our pilots frequently explore destinations across East Asia and enjoy flying together in the region.</p>
+            </div>
           </article>
           <aside class="panel">
             <h3>Our Callsigns</h3>
@@ -255,14 +303,15 @@
             <ol>
               <li>Create or log in to your IVAO account.</li>
               <li>Read the Potatoes VA Rules &amp; Regulations.</li>
-              <li>Submit your membership application.</li>
-              <li>Join our Discord community.</li>
+              <li>Membership applications are currently paused.</li>
+              <li>Discord invitations are temporarily unavailable.</li>
               <li>Start flying!</li>
             </ol>
             <div class="actions" style="justify-content:flex-start">
-              <a class="btn btn-primary" href="https://discord.gg/h7fjTyMU3" target="_blank" rel="noopener">Join our Discord</a>
+              <span class="btn btn-disabled" role="link" aria-disabled="true" title="Recruitment is currently paused. Thank you for your interest.">Join our Discord</span>
               <a class="btn btn-outline" href="https://ivao.aero/" target="_blank" rel="noopener">IVAO Website</a>
             </div>
+            <p class="join-status" role="status">Recruitment is currently paused. Thank you for your interest in Potatoes VA.</p>
           </div>
         </div>
       </div>
