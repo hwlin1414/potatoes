@@ -55,7 +55,7 @@
     .section-heading { text-align: center; margin: 0 auto 42px; max-width: 720px; }
     .section-heading h2 { color: var(--navy); font-size: clamp(2rem, 4vw, 2.75rem); letter-spacing: -.035em; line-height: 1.2; margin: 0 0 10px; }
     .section-heading p { color: var(--muted); margin: 0; font-size: 1.02rem; }
-    .about-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; align-items: stretch; }
+    .about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
     .panel, .card, .rule { background: white; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
     .panel { padding: clamp(25px, 3.4vw, 38px); }
     .panel p { color: var(--muted); }
@@ -175,11 +175,6 @@
             <p>Potatoes VA is a virtual airline created by flight simulation enthusiasts who simply enjoy flying.</p>
             <p>Our goal is simple: to provide a friendly, relaxed and enjoyable environment where pilots can fly together, discover new places, and experience online aviation on IVAO.</p>
             <p>Whether you enjoy flying solo or joining group flights, you are welcome at Potatoes VA.</p>
-            <div class="region-note">
-              <span class="region-kicker">WHERE WE FLY</span>
-              <h3>Our Operating Region</h3>
-              <p>Potatoes VA primarily operates around Hong Kong, Taiwan, and South Korea. Our pilots frequently explore destinations across East Asia and enjoy flying together in the region.</p>
-            </div>
           </article>
           <aside class="panel">
             <h3>Our Callsigns</h3>
@@ -187,6 +182,11 @@
               <div class="callsign"><strong>PPP</strong><span>Potatoes</span></div>
               <div class="callsign"><strong>PTX</strong><span>Potatoes Cargo</span></div>
               <div class="callsign"><strong>GPP</strong><span>Golden Potatoes</span></div>
+            </div>
+            <div class="region-note">
+              <span class="region-kicker">WHERE WE FLY</span>
+              <h3>Our Operating Region</h3>
+              <p>Potatoes VA primarily operates around Hong Kong, Taiwan, and South Korea. Our pilots frequently explore destinations across East Asia and enjoy flying together in the region.</p>
             </div>
           </aside>
         </div>
