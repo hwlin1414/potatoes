@@ -5,189 +5,134 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Potatoes VA — a friendly, relaxed virtual airline on IVAO. Fly. Have Fun. Stay Connected.">
   <meta name="theme-color" content="#101d32">
-  <link rel="icon" type="image/x-icon" href="/assets/images/index-logo100x100.png">
+  <link rel="icon" type="image/x-icon" href="/assets/images/index-logo100x100.webp">
   <title>Potatoes VA</title>
   <style>
     :root {
-      --navy: #101d32;
-      --navy-2: #172943;
-      --blue: #6db9ff;
-      --cream: #f5f7fb;
-      --ink: #18263a;
-      --muted: #64748b;
+      --navy: #0b1b31;
+      --navy-2: #132b49;
+      --blue: #79c5ff;
+      --blue-strong: #3197e5;
+      --ice: #edf5fc;
+      --paper: #f5f8fc;
+      --ink: #17283d;
+      --muted: #65758a;
+      --line: #e2eaf2;
       --white: #fff;
-      --line: #e5eaf1;
-      --radius: 18px;
-      --shadow: 0 14px 35px rgba(16, 29, 50, .09);
+      --radius: 22px;
+      --shadow: 0 16px 42px rgba(13, 34, 58, .09);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--cream);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.65;
-    }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.7; }
     a { color: inherit; }
-    .container { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
-    header {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(16, 29, 50, .96);
-      backdrop-filter: blur(10px);
-      color: var(--white);
-      border-bottom: 1px solid rgba(255,255,255,.1);
-    }
-    .nav {
-      min-height: 72px; display: flex; align-items: center;
-      justify-content: space-between; gap: 24px;
-    }
-    .brand { display: inline-flex; align-items: center; color: white; text-decoration: none; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
-    .brand img { display: block; border-radius: 10px; }
-    .nav-links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
-    .nav-links a { transition: color .2s ease; }
-    .nav-links a { color: #dbe7f5; text-decoration: none; font-size: .93rem; }
+    .container { width: min(1160px, calc(100% - 44px)); margin: 0 auto; }
+    header { position: sticky; top: 0; z-index: 20; color: var(--white); background: rgba(8, 23, 42, .94); border-bottom: 1px solid rgba(255,255,255,.09); backdrop-filter: blur(16px); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; color: white; text-decoration: none; font-weight: 850; letter-spacing: .035em; white-space: nowrap; }
+    .brand img { display: block; width: 44px; height: 44px; object-fit: cover; border-radius: 13px; margin-right: 11px; }
+    .nav-links { display: flex; align-items: center; gap: 27px; flex-wrap: wrap; }
+    .nav-links a { color: #d6e5f4; text-decoration: none; font-size: .91rem; font-weight: 600; transition: color .2s ease; }
     .nav-links a:hover { color: var(--blue); }
-    .hero {
-      color: white; text-align: center; padding: 112px 0 105px;
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(109,185,255,.24), transparent 55%),
-        linear-gradient(135deg, #101d32, #1b3858 65%, #10243b);
-    }
-    .eyebrow {
-      display: inline-block; color: #b8dcff; text-transform: uppercase;
-      letter-spacing: .16em; font-size: .78rem; font-weight: 700;
-      margin-bottom: 14px;
-    }
-    .aircraft-showcase {
-      padding: 30px 0 18px;
-      background: var(--cream);
-    }
-    .aircraft-showcase figure {
-      margin: 0;
-      overflow: hidden;
-      aspect-ratio: 16 / 9;
-      border-radius: 22px;
-      box-shadow: 0 18px 42px rgba(16, 29, 50, .16);
-      border: 1px solid rgba(16, 29, 50, .08);
-      background: #dce8f2;
-    }
-    .aircraft-showcase img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-    h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.08; margin: 0 0 18px; }
-    .hero p { max-width: 680px; margin: 0 auto 28px; color: #d7e4f2; font-size: 1.12rem; }
-    .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .btn {
-      display: inline-block; padding: 11px 20px; border-radius: 999px;
-      font-weight: 700; text-decoration: none; transition: transform .2s, background .2s;
-    }
+    .hero { position: relative; overflow: hidden; color: white; text-align: center; padding: 112px 0 104px; background: radial-gradient(ellipse at 50% -15%, rgba(121,197,255,.3), transparent 56%), linear-gradient(135deg, #09182c 0%, #163657 58%, #10243d 100%); }
+    .hero::after { content: ""; position: absolute; width: 540px; height: 540px; border: 1px solid rgba(255,255,255,.07); border-radius: 50%; left: 50%; top: 50%; transform: translate(-50%,-42%); box-shadow: 0 0 0 70px rgba(255,255,255,.018), 0 0 0 140px rgba(255,255,255,.014); pointer-events: none; }
+    .hero .container { position: relative; z-index: 1; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #c5e5ff; text-transform: uppercase; letter-spacing: .19em; font-size: .73rem; font-weight: 800; margin-bottom: 18px; }
+    .eyebrow::before, .eyebrow::after { content: ""; width: 22px; height: 1px; background: #75bdf2; opacity: .75; }
+    h1 { font-size: clamp(2.45rem, 6vw, 4.15rem); line-height: 1.08; letter-spacing: -.045em; margin: 0 0 20px; }
+    .hero p { max-width: 690px; margin: 0 auto 30px; color: #d3e2f1; font-size: clamp(1rem, 2vw, 1.16rem); }
+    .actions { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 11px 21px; border-radius: 999px; font-weight: 750; text-decoration: none; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
     .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: var(--blue); color: #10213a; }
-    .btn-outline { border: 1px solid rgba(255,255,255,.55); color: white; }
-    .btn-disabled {
-      background: #536477;
-      color: #e5edf5;
-      border: 1px solid rgba(255,255,255,.12);
-      cursor: not-allowed;
-      opacity: .82;
-      transform: none !important;
-    }
-    .join-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin: 13px 0 0;
-      color: #cbd8e7;
-      font-size: .88rem;
-    }
-    .join-status::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      flex: 0 0 7px;
-      border-radius: 50%;
-      background: #f2c879;
-    }
-    section { padding: 76px 0; scroll-margin-top: 80px; }
-    .section-heading { text-align: center; margin: 0 auto 38px; max-width: 720px; }
-    .section-heading h2 { color: var(--navy); font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 0 0 8px; }
-    .section-heading p { color: var(--muted); margin: 0; }
+    .btn-primary { background: var(--blue); color: #10243d; }
+    .btn-primary:hover { background: #a0d7ff; }
+    .btn-outline { border: 1px solid rgba(255,255,255,.45); color: white; background: rgba(255,255,255,.035); }
+    .btn-outline:hover { border-color: var(--blue); background: rgba(121,197,255,.1); }
+    .aircraft-showcase { padding: 34px 0 22px; background: linear-gradient(180deg, #eaf3fb 0%, var(--paper) 100%); }
+    .aircraft-showcase figure { margin: 0; overflow: hidden; aspect-ratio: 16 / 8.65; border-radius: 26px; box-shadow: 0 24px 55px rgba(11, 31, 54, .18); border: 1px solid rgba(18, 49, 78, .1); background: #dce8f2; }
+    .aircraft-showcase img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    section { padding: 82px 0; scroll-margin-top: 88px; }
+    .section-heading { text-align: center; margin: 0 auto 42px; max-width: 720px; }
+    .section-heading h2 { color: var(--navy); font-size: clamp(2rem, 4vw, 2.75rem); letter-spacing: -.035em; line-height: 1.2; margin: 0 0 10px; }
+    .section-heading p { color: var(--muted); margin: 0; font-size: 1.02rem; }
     .about-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; align-items: stretch; }
-    .panel, .card, .rule {
-      background: white; border: 1px solid var(--line); border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-    .panel { padding: clamp(24px, 3vw, 34px); }
+    .panel, .card, .rule { background: white; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .panel { padding: clamp(25px, 3.4vw, 38px); }
     .panel p { color: var(--muted); }
-    .region-note { margin-top: 28px; padding: 20px 22px; border-radius: 15px; background: linear-gradient(135deg, #edf5fd, #f5f8fc); border: 1px solid #dceaf8; }
-    .region-note h3 { margin: 4px 0 6px; }
+    .panel h3 { margin: 0 0 12px; color: var(--navy); font-size: 1.25rem; }
+    .region-note { margin-top: 28px; padding: 22px 24px; border-radius: 17px; background: linear-gradient(135deg, #edf6ff, #f7faff); border: 1px solid #dceaf8; }
+    .region-note h3 { margin: 5px 0 6px; }
     .region-note p { margin: 0; }
-    .region-kicker { color: #3977aa; font-size: .7rem; font-weight: 800; letter-spacing: .14em; }
-    .panel h3 { margin-top: 0; color: var(--navy); }
-    .callsigns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .callsign {
-      padding: 17px 10px; border-radius: 14px; text-align: center;
-      background: #edf5fd;
-    }
-    .callsign strong { display: block; color: var(--navy); font-size: 1.45rem; }
-    .callsign span { color: var(--muted); font-size: .82rem; }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .card { padding: 27px; transition: transform .2s ease, box-shadow .2s ease; }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 18px 38px rgba(16, 29, 50, .13); }
-    .card .symbol { font-size: 1.7rem; }
-    .card h3 { margin: 8px 0 5px; color: var(--navy); }
+    .region-kicker { color: #3977aa; font-size: .69rem; font-weight: 850; letter-spacing: .16em; }
+    .callsigns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-top: 20px; }
+    .callsign { padding: 19px 9px; border-radius: 15px; text-align: center; background: #eff6fd; border: 1px solid #e1edf8; }
+    .callsign strong { display: block; color: var(--navy); font-size: 1.55rem; letter-spacing: -.03em; }
+    .callsign span { color: var(--muted); font-size: .77rem; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 19px; }
+    .card { padding: 29px; transition: transform .22s ease, box-shadow .22s ease; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 21px 46px rgba(16, 38, 64, .13); }
+    .card .symbol { display: grid; place-items: center; width: 49px; height: 49px; border-radius: 15px; background: #edf6ff; font-size: 1.45rem; }
+    .card h3 { margin: 15px 0 5px; color: var(--navy); }
     .card p { color: var(--muted); margin: 0; }
-    .rules { display: grid; gap: 12px; max-width: 850px; margin: auto; }
-    .rule { padding: 0 22px; box-shadow: none; transition: border-color .2s ease, background .2s ease; }
-    .rule[open] { border-color: #c8dced; background: #fbfdff; }
-    .rule summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    #values { background: #eef4fa; }
+    .rules { display: grid; gap: 12px; max-width: 900px; margin: auto; }
+    .rule { padding: 0 24px; box-shadow: none; transition: border-color .2s ease, background .2s ease; }
+    .rule[open] { border-color: #bcd8ef; background: #fbfdff; }
+    .rule summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; padding: 18px 0; color: var(--navy); font-weight: 750; }
     .rule summary::-webkit-details-marker { display: none; }
-    .rule summary::after { content: "+"; color: #4b86b8; font-size: 1.35rem; font-weight: 500; line-height: 1; }
+    .rule summary::after { content: "+"; display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 28px; border-radius: 50%; color: #3977aa; background: #edf6ff; font-size: 1.15rem; font-weight: 500; }
     .rule[open] summary::after { content: "−"; }
-    .rule p { max-width: 760px; line-height: 1.75; }
-    .rule summary { cursor: pointer; padding: 17px 0; color: var(--navy); font-weight: 750; }
-    .rule p { color: var(--muted); margin: 0 0 18px; }
-    .join-wrap {
-      background: var(--navy); color: white; border-radius: 26px;
-      padding: clamp(26px, 5vw, 48px); display: grid;
-      grid-template-columns: 1fr 1fr; gap: 38px;
-    }
-    .join-wrap h2 { margin-top: 0; margin-bottom: 22px; font-size: clamp(1.8rem, 3vw, 2.25rem); }
-    .join-wrap h3 { color: #fff; margin: 22px 0 10px; }
-    .join-wrap li { padding: 3px 0; }
+    .rule p { max-width: 780px; color: var(--muted); line-height: 1.75; margin: 0 0 19px; }
+    .join-wrap { position: relative; overflow: hidden; background: linear-gradient(135deg, #0b1b31, #163657); color: white; border-radius: 28px; padding: clamp(27px, 5vw, 54px); display: grid; grid-template-columns: 1fr 1fr; gap: 42px; box-shadow: 0 24px 55px rgba(11, 31, 54, .16); }
+    .join-wrap h2 { margin: 0 0 20px; font-size: clamp(1.9rem, 3vw, 2.35rem); letter-spacing: -.035em; }
+    .join-wrap h3 { color: #fff; margin: 20px 0 11px; font-size: 1.1rem; }
+    .join-wrap li { padding: 4px 0; }
     .join-wrap p { line-height: 1.75; }
-    .join-wrap > div + div { padding-left: 30px; border-left: 1px solid rgba(255,255,255,.16); }
+    .join-wrap > div + div { padding-left: 34px; border-left: 1px solid rgba(255,255,255,.16); }
     .join-wrap p, .join-wrap li { color: #d4e0ee; }
-    .join-wrap ul, .join-wrap ol { padding-left: 21px; }
+    .join-wrap ul, .join-wrap ol { padding-left: 22px; }
     .join-wrap .btn-outline { border-color: #8aa6c4; }
+    .join-wrap .btn-disabled { background: #52657a; color: #e5edf5; border: 1px solid rgba(255,255,255,.12); cursor: not-allowed; opacity: .85; }
+    .recruitment-notice { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 23px; padding: 15px 17px; border: 1px solid rgba(255,208,125,.3); border-radius: 15px; background: rgba(255,196,92,.1); color: #ffe2ae; }
+    .recruitment-notice .notice-icon { font-size: 1.15rem; line-height: 1.5; }
+    .recruitment-notice strong { display: block; color: #ffdf9f; margin-bottom: 2px; }
+    .recruitment-notice p { margin: 0; color: #d9e2ec; font-size: .91rem; }
+    .steps { list-style: none; counter-reset: steps; padding: 0 !important; margin: 15px 0 24px; }
+    .steps li { position: relative; counter-increment: steps; padding: 0 0 19px 46px; color: #e1eaf4; }
+    .steps li::before { content: counter(steps); position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 29px; height: 29px; border-radius: 50%; background: rgba(121,197,255,.17); border: 1px solid rgba(121,197,255,.35); color: #a8d9ff; font-size: .83rem; font-weight: 800; }
+    .steps li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 32px; bottom: 0; width: 1px; background: rgba(121,197,255,.24); }
+    .steps strong { display: block; color: white; margin-bottom: 1px; }
+    .steps span { display: block; color: #c5d4e4; font-size: .91rem; }
+    .join-wrap .actions { justify-content: flex-start; }
     .contact { text-align: center; }
-    .contact a { color: #1768a8; font-weight: 700; }
-    footer { background: #0b1525; color: #b8c6d8; text-align: center; padding: 25px 0; font-size: .9rem; }
+    .contact a { color: #1768a8; font-weight: 750; }
+    footer { background: #081526; color: #aebfd2; text-align: center; padding: 26px 0; font-size: .88rem; }
     footer p { margin: 4px 0; }
     :focus-visible { outline: 3px solid #6db9ff; outline-offset: 4px; border-radius: 4px; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
     @media (max-width: 760px) {
+      .container { width: min(100% - 32px, 600px); }
       .nav { padding: 13px 0; align-items: flex-start; flex-direction: column; gap: 12px; }
-      .nav-links { gap: 10px 18px; }
-      .hero { padding: 82px 0 78px; }
+      .nav-links { gap: 9px 19px; }
+      .hero { padding: 83px 0 76px; }
+      .hero::after { width: 360px; height: 360px; }
+      .aircraft-showcase { padding-top: 20px; }
+      .aircraft-showcase figure { aspect-ratio: 16 / 10; border-radius: 18px; }
       .about-grid, .join-wrap { grid-template-columns: 1fr; }
       .cards { grid-template-columns: 1fr; }
-      .callsigns { grid-template-columns: 1fr; }
-      .join-wrap > div + div { padding-left: 0; padding-top: 26px; border-left: 0; border-top: 1px solid rgba(255,255,255,.16); }
-      section { padding: 58px 0; }
+      .callsigns { grid-template-columns: repeat(3, 1fr); }
+      .join-wrap { gap: 25px; }
+      .join-wrap > div + div { padding-left: 0; padding-top: 25px; border-left: 0; border-top: 1px solid rgba(255,255,255,.16); }
+      section { padding: 61px 0; }
     }
+    @media (max-width: 430px) { .callsigns { grid-template-columns: 1fr; } .brand { font-size: .95rem; } .nav-links { font-size: .86rem; } }
   </style>
 </head>
 <body>
   <header>
     <nav class="container nav" aria-label="Main navigation">
       <a class="brand" href="/">
-        <img src="/assets/images/index-logo100x100.png" alt="Potatoes VA Logo" width="40" height="40" style="vertical-align:middle; margin-right:8px;">
+        <img src="/assets/images/index-logo100x100.webp" alt="Potatoes VA Logo" width="40" height="40" style="vertical-align:middle; margin-right:8px;">
         Potatoes VA
       </a>
       <div class="nav-links">
@@ -213,7 +158,7 @@
     <section class="aircraft-showcase" aria-label="Potatoes VA aircraft">
       <div class="container">
         <figure>
-          <img src="assets/images/index-photo.png" alt="Potatoes VA aircraft flying above a mountain range">
+          <img src="assets/images/index-photo.webp" alt="Potatoes VA aircraft parked at an airport terminal">
         </figure>
       </div>
     </section>
@@ -300,18 +245,21 @@
           </div>
           <div>
             <h3>Getting Started</h3>
-            <ol>
-              <li>Create or log in to your IVAO account.</li>
-              <li>Read the Potatoes VA Rules &amp; Regulations.</li>
-              <li>Membership applications are currently paused.</li>
-              <li>Discord invitations are temporarily unavailable.</li>
-              <li>Start flying!</li>
-            </ol>
-            <div class="actions" style="justify-content:flex-start">
-              <span class="btn btn-disabled" role="link" aria-disabled="true" title="Recruitment is currently paused. Thank you for your interest.">Join our Discord</span>
-              <a class="btn btn-outline" href="https://ivao.aero/" target="_blank" rel="noopener">IVAO Website</a>
+            <div class="recruitment-notice" role="status" aria-live="polite">
+              <span class="notice-icon" aria-hidden="true">ℹ</span>
+              <div><strong>Recruitment is currently paused</strong><p>Applications are temporarily on hold. The steps below outline our usual joining process.</p></div>
             </div>
-            <p class="join-status" role="status">Recruitment is currently paused. Thank you for your interest in Potatoes VA.</p>
+            <ol class="steps">
+              <li><strong>Have an IVAO account</strong><span>You must have a valid IVAO account.</span></li>
+              <li><strong>Read our rules</strong><span>Review the Potatoes VA Rules &amp; Regulations before applying.</span></li>
+              <li><strong>Join our Discord</strong><span>Connect with the Potatoes VA community and our team.</span></li>
+              <li><strong>Attend a short interview</strong><span>After you join our Discord server, our team will arrange a simple interview with you before you start flying.</span></li>
+              <li><strong>Start flying with Potatoes VA</strong><span>Once the joining process is complete, you can begin your flights with us.</span></li>
+            </ol>
+            <div class="actions">
+              <span class="btn btn-disabled" role="link" aria-disabled="true" title="Recruitment is currently paused. Thank you for your interest.">Join our Discord</span>
+              <a class="btn btn-outline" href="https://ivao.aero/" target="_blank" rel="noopener noreferrer">IVAO Website</a>
+            </div>
           </div>
         </div>
       </div>
@@ -330,7 +278,7 @@
 
   <footer>
     <div class="container">
-      <p>© <span id="year">2026</span> Potatoes VA. All rights reserved.</p>
+      <p>© <span id="year">2027</span> Potatoes VA. All rights reserved.</p>
     </div>
   </footer>
   <script>
